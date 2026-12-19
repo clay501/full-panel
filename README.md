@@ -17,7 +17,7 @@ npm run build    # writes the finished site to _site/
 - `src/blog/*.md` — the guides (front matter plus Markdown), published at `/blog/<slug>/`; `src/blog/index.njk` is the guide list and `src/_includes/layouts/guide.njk` the guide layout
 - `src/_includes/layouts/base.njk` — the shared head, header, footer and nav
 - `src/_includes/partials/` — the logo mark, the slot panel, the "Book a free consult" banner, the consult form, the email signup box and the consult box placed halfway through each guide
-- `src/_data/site.json` — site name, email, nav, LinkedIn page, GA4 ID, Formspree endpoint, email signup endpoint and the Proton booking link
+- `src/_data/site.json` — site name, email, nav, LinkedIn page, GA4 ID, Formspree endpoint, email signup endpoint and the booking link (Google Calendar)
 - `src/_data/services.json` — the six services; the home page cards, the Services page and each service's own page all come from here, so a change goes in one place
 - `src/_data/pricing.json` — every price, the two practice-size tiers and the "How pricing works" points. The Pricing page and the price box on each service page both read it, so a price change goes in one place. The "What does it cost?" FAQ answer quotes the audit price, so update it too.
 - `src/_data/recommendations.json` — the home page's "What it's like to work with me" quotes, copied word for word from LinkedIn recommendations; don't edit them. Set `linkedinRecommendations` in `site.json` to show the "Read the full recommendations on LinkedIn" link under them.
@@ -64,7 +64,7 @@ Google Analytics 4 loads once `gaMeasurementId` in `src/_data/site.json` is set 
 
 - `generate_lead` when a consult form (contact page or a service page) sends successfully, with `form_source` saying which
 - `sign_up` when someone joins the email list
-- `booking_click` when someone opens the Proton booking page
+- `booking_click` when someone opens the booking page (Google Calendar)
 - `consult_cta_click` when someone clicks the consult box in the middle of a guide, with `form_source` naming the guide
 
 Neither form event sends what the person typed.
