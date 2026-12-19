@@ -1,5 +1,5 @@
 {#- Consult request form. Set `uid` (unique per page), and `service` on a service page. -#}
-<form class="form" action="{{ site.formEndpoint }}" method="POST" data-form="consult" data-endpoint="{{ site.formEndpoint }}" data-success="Thanks, your request is in. I'll be in touch to find a time." novalidate>
+<form class="form" action="{{ site.formEndpoint }}" method="POST" data-form="consult" data-endpoint="{{ site.formEndpoint }}" data-success="Thanks, your request is in. Choose a time below, or I'll be in touch to find one." novalidate>
         {%- if service %}
         <h2 class="form-title">Request a free consult</h2>
         <p class="help" style="margin:0">About {{ service.name }}, or anything else on your mind.</p>
@@ -21,4 +21,5 @@
         <div class="field"><label for="{{ uid }}-msg">What's on your mind?</label><textarea id="{{ uid }}-msg" name="message"></textarea><span class="help">Please don't include any client information.</span></div>
         <button class="btn btn-primary" type="submit">Request a consult</button>
         <p class="form-status" role="status" aria-live="polite" hidden></p>
+        <a class="btn btn-primary form-book" href="{{ site.bookingUrl }}" target="_blank" rel="noopener" data-book-after hidden>Choose a time<span class="visually-hidden"> (opens in a new tab)</span></a>
       </form>
