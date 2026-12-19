@@ -91,7 +91,9 @@
         .then(function(d){if(d.ok===false||d.success===false)throw new Error();form.reset();
           if(kind==="consult")track("generate_lead",{form_id:"consult-form",form_source:source});
           else track("sign_up",{method:"email",form_source:source});
-          say(form.getAttribute("data-success"))})
+          say(form.getAttribute("data-success"));
+          // consult requests: offer the booking page right away
+          var book=form.querySelector("[data-book-after]");if(book)book.hidden=false})
         .catch(function(){say("Something went wrong. Please try again, or email info@fullpanel.co.")})
         .then(function(){btn.disabled=false});
     });
